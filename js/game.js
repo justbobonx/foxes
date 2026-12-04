@@ -763,6 +763,22 @@ function onBoardDown(e) {
     clearTimeout(holdTimer);
     holdTimer = 0;
   }
+  // Right click is a fox shortcut: it places a fox, or clears one back to empty, with no drag.
+  if (e.button === 2) {
+    if (tapTimer) {
+      clearTimeout(tapTimer);
+      tapTimer = 0;
+      tapCell = null;
+    }
+    const cell = grid.at(hit.row, hit.col);
+    if (!cell.canTap()) return;
+    cell.setGuess(cell.guessId === "o" ? null : "o");
+    paintScore();
+    persistBoard();
+    draw();
+    return;
+  }
+  if (e.button > 0) return;
   if (tapTimer && sameCell(tapCell, hit)) {
     clearTimeout(tapTimer);
     tapTimer = 0;
