@@ -12,19 +12,67 @@ They love to hunt and play`
 
 And not too close!`
     },
-    { image: "images/fox.png", sizex: 64, sizey: 64, text:
-`Tap to add an X
+    { image: "images/story_foxes_logic_x_0.png", sizex: 192, sizey: 192, text:
+`The goal is to find all the foxes by first figuring out where they are not.
 
-Double tap to add a fox
-
-Tap to remove an X or fox`
+To do that we have to know the rules of the foxes...`
+    },    
+    { image: "images/story_foxes_full_complete_board.png", sizex: 192, sizey: 192, text:
+`Only one fox per colored territory`
     },
-    { image: "images/fox.png", sizex: 64, sizey: 64, text:
-`Only one fox per colored territory
-
-No fox can look at another fox in row or run
+    { image: "images/story_foxes_good.png", sizex: 192, sizey: 192, text:
+`No fox can look at another fox in row or run
 
 And no fox can sit next to another fox in any direction`
+    },
+    { image: "images/story_foxes_logic_x_0.png", sizex: 192, sizey: 192, text:
+`So, we start with a blank board, and begin looking where by the rules, foxes can not be.`
+    }, 
+    { image: "images/story_foxes_logic_x_1.png", sizex: 192, sizey: 192, text:
+`Tap to add an X wherever you think a fox is not.`
+    },
+    { image: "images/story_foxes_logic_x_1b.png", sizex: 192, sizey: 192, text:
+`Keeping going until you've narrowed down that fox.`
+    },
+    { image: "images/story_foxes_logic_x_2.png", sizex: 192, sizey: 192, text:
+`Double tap to add a fox.
+
+(Make a mistake or change your mind?  Tap to remove an X or fox.)`
+    },
+    { image: "images/story_foxes_logic_x_3.png", sizex: 192, sizey: 192, text:
+`Once we've found a fox, we now know even more places where other foxes can't be.`
+    },
+    { image: "images/story_foxes_logic_x_4.png", sizex: 192, sizey: 192, text:
+`Keep going and we'll find more foxes!`
+    },
+    { image: "images/story_foxes_logic_x_5.png", sizex: 192, sizey: 192, text:
+`More foxes, more spots they can't hide.`
+    },
+    { image: "images/story_foxes_logic_x_5b.png", sizex: 192, sizey: 192, text:
+`There's another!`
+    },
+    { image: "images/story_foxes_logic_x_6.png", sizex: 192, sizey: 192, text:
+`Keep going...`
+    },
+    { image: "images/story_foxes_logic_x_6b.png", sizex: 192, sizey: 192, text:
+`And another one! 
+
+Almost done.`
+    },
+    { image: "images/story_foxes_logic_x_7.png", sizex: 192, sizey: 192, text:
+`Mark off those final few.`
+    },
+    { image: "images/story_foxes_logic_x_7b.png", sizex: 192, sizey: 192, text:
+`And we did it!
+
+All foxes found!`
+    },    
+    { image: "images/fox.png", sizex: 64, sizey: 64, text:
+`Time to try it out yourself.
+
+Remember the logic rules. And, there's a HINT button on the bottom if you get stuck. It will help teach you the logic.
+
+Good luck!`
   }
  ],
   first_7: { image: "images/sizes.png", sizex: 64, sizey: 64, text:
