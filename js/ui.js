@@ -115,10 +115,12 @@ Ui.prototype.showMenu = function () {
 
 Ui.prototype.hideStart = function () {
   if (this.elStart) this.elStart.hidden = true;
+  TitleField.stop();
 };
 
 Ui.prototype.showStart = function () {
   if (this.elStart) this.elStart.hidden = false;
+  TitleField.start(document.getElementById("title-field"));
 };
 
 Ui.prototype.showPlan = function () {

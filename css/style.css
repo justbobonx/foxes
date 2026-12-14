@@ -456,7 +456,11 @@ button.plan-card.locked,
   align-items: center;
   justify-content: center;
   gap: 16px;
-  margin: 0 0 28px;
+  box-sizing: border-box;
+  margin: 0 auto 28px;
+  padding: 0;
+  background: #00000066;
+  border-radius: 18px;
 }
 
 .title-row h1 {
@@ -527,6 +531,7 @@ button.plan-card.locked,
   border-radius: 10px;
   letter-spacing: 0.12em;
   font: 600 15px system-ui, sans-serif;
+  box-shadow: 0 4px 10px #000000a6;
   cursor: pointer;
 }
 
@@ -561,6 +566,23 @@ button.plan-card.locked,
 
 #start-screen {
   flex-direction: column;
+}
+
+#title-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.start-panel {
+  position: relative;
+  z-index: 1;
+}
+
+#startEmail,
+#startVer {
+  z-index: 1;
 }
 
 #startEmail {

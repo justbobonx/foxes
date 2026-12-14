@@ -897,7 +897,11 @@ ui.bind({
     beginPlay(true);
   },
   quick: beginQuick,
-  clearUrl: clearTestPlan,
+  // Hiding the URL row moves the title, so the field is refitted to it.
+  clearUrl: function () {
+    clearTestPlan();
+    TitleField.relayout();
+  },
   help: showHelp,
   planPick: playCard,
   planBack: onPlanBack,
@@ -955,6 +959,8 @@ window.addEventListener("pagehide", function () {
 
 persistForest();
 gateQuickPlay();
+// The title is already up from the page, so this only starts its field.
+ui.showStart();
 paintScore();
 layout();
 draw();
