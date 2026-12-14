@@ -126,11 +126,14 @@ const TitleField = {
     // Size the title box to whole cells, less the cell gap, so it sits on the grid like one big tile.
     const row = document.querySelector(".title-row");
     row.style.width = "";
+    row.style.marginBottom = "";
     const content = row.lastElementChild.getBoundingClientRect().right - row.firstElementChild.getBoundingClientRect().left;
     const boxCols = Math.max(TITLE_BOX_COLS, Math.ceil((content + inset * 2) / this.cell));
     row.style.width = boxCols * this.cell - inset * 2 + "px";
     row.style.height = TITLE_BOX_ROWS * this.cell - inset * 2 + "px";
     row.style.borderRadius = Math.max(TITLE_RADIUS_MIN, Math.floor((this.cell - inset * 2) * TITLE_RADIUS)) + "px";
+    // One more cell of space between the title and the buttons.
+    row.style.marginBottom = parseFloat(getComputedStyle(row).marginBottom) + this.cell + "px";
     // The panel is centred, so the box only lands once sized; then the grid lines are shifted onto its corner.
     const box = row.getBoundingClientRect();
     this.originX = Math.round((((box.left - inset) % this.cell) + this.cell) % this.cell) - this.cell;
@@ -236,7 +239,15 @@ const TitleField = {
       if (this.clock - this.born[i] < TITLE_CELL_IN_MS) continue;
       const r = Math.floor(i / this.cols);
       const c = i % this.cols;
+      // No fox right next to the title box, diagonals included.
       let clash = false;
+      for (let dr = -1; dr <= 1 && !clash; dr++) {
+        for (let dc = -1; dc <= 1 && !clash; dc++) {
+          const nr = r + dr;
+          const nc = c + dc;
+          clash = nr >= 0 && nc >= 0 && nr < this.rows && nc < this.cols && this.owner[nr * this.cols + nc] === TITLE_BOX_CELL;
+        }
+      }
       // No other fox on the same row or column, or touching, diagonals included.
       for (let a = 0; a < this.areas.length && !clash; a++) {
         const f = this.areas[a].fox;
