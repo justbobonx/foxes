@@ -7,7 +7,7 @@ const CELL_DELL_COLORS = [
   "#9a8444", // ochre
   "#3e7874", // teal
   "#7a5284", // plum    
-  "#5f6844", // khaki
+  "#4e5538", // khaki
   "#a15d3f", // rust
   "#3d6a50", // pine  
   "#4e4a78", // indigo  
