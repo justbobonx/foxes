@@ -373,7 +373,7 @@ Ui.prototype.makeCard = function (card, forest, index) {
   const self = this;
   btn.addEventListener("click", function (e) {
     e.stopPropagation();
-    if (card.locked || !self.onPlanPick) return;
+    if (!self.onPlanPick) return;
     self.onPlanPick(card, index);
   });
   return btn;

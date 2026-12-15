@@ -217,6 +217,12 @@ Here's a few spots a fox is not.` },
 `Still stumped?!
 
 Well, here's the last spots of this territory where a fox is not.` },
+  locked_path: { image: "images/fox.png", sizex: 64, sizey: 64, text:
+`This path is still locked.
+
+You need more \u2605s
+
+Get \u2605s by completing more unlocked levels.` },
 };
 
 function Story() {}

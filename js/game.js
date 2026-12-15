@@ -285,7 +285,12 @@ function presentStory(pages, done, id) {
 }
 
 function playCard(card) {
-  if (!card || card.locked || building) return;
+  if (!card || building) return;
+  // A locked path just explains itself over the cards, every time.
+  if (card.locked) {
+    presentStory(Story.pages("locked_path"));
+    return;
+  }
   // Quick cards go straight to the field: no stories, and the forest never hears about it.
   if (quickMode) {
     startField(card.plan, SAVE_QUICK_BOARD);
